@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { observer } from 'mobx-react-lite';
+import leaveStore from './stores/LeaveStore';
 import './employee.css';
 
-function Employee(props) {
+function Employee() {
   const [leaveType, setLeaveType] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
@@ -21,19 +23,16 @@ function Employee(props) {
       endDate: endDate
     };
 
-    props.onSubmitApplication(newApplication);
+    leaveStore.addApplication(newApplication);
 
     setMessage('Your leave application has been submitted successfully!');
-
-  
   }
 
-  
   function displayApplications() {
     let rows = [];
 
-    for (let i = 0; i < props.applications.length; i++) {
-      let application = props.applications[i];
+    for (let i = 0; i < leaveStore.applications.length; i++) {
+      let application = leaveStore.applications[i];
 
       rows.push(
         <div className="submitted-application" key={application.id}>
@@ -60,21 +59,22 @@ function Employee(props) {
 
     return rows;
   }
-  function displayApplicationContent() {
-  if (props.applications.length == 0) {
-    return <p>You have not submitted any leave applications yet.</p>;
-  } else {
-    return displayApplications();
-  }
-}
 
-function displayMessage() {
-  if (message != '') {
-    return <p className="application-message">{message}</p>;
-  } else {
-    return null;
+  function displayApplicationContent() {
+    if (leaveStore.applications.length == 0) {
+      return <p>You have not submitted any leave applications yet.</p>;
+    } else {
+      return displayApplications();
+    }
   }
-}
+
+  function displayMessage() {
+    if (message != '') {
+      return <p className="application-message">{message}</p>;
+    } else {
+      return null;
+    }
+  }
 
   return (
     <div className="employee">
@@ -124,11 +124,10 @@ function displayMessage() {
       </div>
 
       <div>
-
         {displayApplicationContent()}
       </div>
     </div>
   );
 }
 
-export default Employee;
+export default observer(Employee);
