@@ -1,26 +1,27 @@
 
 import { useNavigate } from 'react-router-dom';
+import { observer } from 'mobx-react-lite';
+import leaveStore from './stores/LeaveStore';
 import './employer.css';
 
-function Employer(props) {
+function Employer() {
 
   const navigate = useNavigate();
 
-  
   function displayApplications() {
 
     let rows = [];
 
-    for (let i = 0; i < props.applications.length; i++) {
+    for (let i = 0; i < leaveStore.applications.length; i++) {
 
-      let application = props.applications[i];
+      let application = leaveStore.applications[i];
 
       function approveApplication() {
-        props.onUpdateStatus(application.id, 'Approved');
+        leaveStore.updateApplicationStatus(application.id, 'Approved');
       }
 
       function rejectApplication() {
-        props.onUpdateStatus(application.id, 'Rejected');
+        leaveStore.updateApplicationStatus(application.id, 'Rejected');
       }
 
       rows.push(
@@ -49,7 +50,7 @@ function Employer(props) {
   // Displays a message when no applications exist
   function displayEmptyMessage() {
 
-    if (props.applications.length == 0) {
+    if (leaveStore.applications.length == 0) {
       return <p>No leave applications have been submitted yet.</p>;
     } else {
       return null;
@@ -98,4 +99,4 @@ function Employer(props) {
   );
 }
 
-export default Employer;
+export default observer(Employer);

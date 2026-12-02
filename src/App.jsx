@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   BrowserRouter,
   Routes,
@@ -14,13 +13,11 @@ import Employer from './employer';
 function Login() {
   const navigate = useNavigate();
 
-  
   function handleLogin(event) {
     event.preventDefault();
 
     let role = event.target.role.value;
 
-    
     if (role == 'employee') {
       navigate('/employee');
     } else if (role == 'employer') {
@@ -44,11 +41,8 @@ function Login() {
 
           <label>Password</label>
           <input
-
             type="password"
-            placeholder="Enter your password
-             "
-
+            placeholder="Enter your password"
             required
           />
 
@@ -69,55 +63,6 @@ function Login() {
 
 function App() {
 
-  const [applications, setApplications] = useState([]);
-
-  
-  function addApplication(newApplication) {
-
-    let applicationWithDetails = {
-      leaveType: newApplication.leaveType,
-      startDate: newApplication.startDate,
-      endDate: newApplication.endDate,
-      id: Date.now(),
-      status: 'Pending'
-    };
-
-    let updatedApplications = applications.concat(applicationWithDetails);
-
-    setApplications(updatedApplications);
-  }
-
-
-  function updateApplicationStatus(applicationId, newStatus) {
-
-    let updatedApplications = [];
-
-    for (let i = 0; i < applications.length; i++) {
-
-      let application = applications[i];
-
-      if (application.id == applicationId) {
-
-        let updatedApplication = {
-          leaveType: application.leaveType,
-          startDate: application.startDate,
-          endDate: application.endDate,
-          id: application.id,
-          status: newStatus
-        };
-
-        updatedApplications.push(updatedApplication);
-
-      } else {
-
-        updatedApplications.push(application);
-
-      }
-    }
-
-    setApplications(updatedApplications);
-  }
-
   return (
     <BrowserRouter>
       <Routes>
@@ -126,22 +71,12 @@ function App() {
 
         <Route
           path="/employee"
-          element={
-            <Employee
-              applications={applications}
-              onSubmitApplication={addApplication}
-            />
-          }
+          element={<Employee />}
         />
 
         <Route
           path="/employer"
-          element={
-            <Employer
-              applications={applications}
-              onUpdateStatus={updateApplicationStatus}
-            />
-          }
+          element={<Employer />}
         />
 
       </Routes>
